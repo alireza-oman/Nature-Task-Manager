@@ -2,6 +2,10 @@
 venv/
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
+instance/
 *.db
+*.sqlite3
 .idea/
+.vscode/
+.DS_Store
