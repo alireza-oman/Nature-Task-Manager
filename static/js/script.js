@@ -26,29 +26,39 @@ document.addEventListener('DOMContentLoaded', () => {
                 btn.dataset.taskId,
                 btn.dataset.taskTitle,
                 btn.dataset.taskPriority,
-                btn.dataset.taskCategory
+                btn.dataset.taskCategory,
+                btn.dataset.fullEditUrl
             );
         });
     });
 });
 
 // باز کردن مودال ویرایش سریع
-function openEditModal(taskId, currentTitle, currentPriority, currentCategory) {
+function openEditModal(taskId, currentTitle, currentPriority, currentCategory, fullEditUrl) {
     document.getElementById('modal-task-id').value = taskId;
     document.getElementById('modal-title').value = currentTitle;
     document.getElementById('modal-priority').value = currentPriority;
     document.getElementById('modal-category').value = currentCategory || 'personal';
-    document.getElementById('full-edit-link').href = `/full_edit/${taskId}`;
+    document.getElementById('full-edit-link').href = fullEditUrl || `/full_edit/${taskId}`;
     document.getElementById('editModal').classList.add('show');
 }
 
 function closeModal() {
-    document.getElementById('editModal').classList.remove('show');
+    const modal = document.getElementById('editModal');
+    if (modal) {
+        modal.classList.remove('show');
+    }
 }
 
-window.onclick = function(event) {
+window.addEventListener('click', (event) => {
     const modal = document.getElementById('editModal');
     if (event.target === modal) {
         closeModal();
     }
-}
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        closeModal();
+    }
+});
