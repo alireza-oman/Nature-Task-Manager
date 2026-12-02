@@ -161,6 +161,12 @@ body.dark-mode .alert-error {
 .alert-success {
     background-color: #e8f5e9;
     color: #2d6a4f;
+    border: 1px solid #c8e6c9;
+}
+body.dark-mode .alert-success {
+    background-color: #143628;
+    color: #95d5b2;
+    border-color: #2d6a4f;
 }
 
 /* Search & Filters */
@@ -448,4 +454,10 @@ body.dark-mode .main-actions {
     font-size: 24px;
     cursor: pointer;
     color: var(--text-muted);
+}
+
+@media (max-width: 420px) {
+    .filters-row {
+        grid-template-columns: 1fr;
+    }
 }
